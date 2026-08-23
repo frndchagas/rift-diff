@@ -4,6 +4,7 @@ coverage/
 .bench/
 .DS_Store
 *.log
+.claude/settings.local.json
 
 reports/
 .stryker-tmp/
