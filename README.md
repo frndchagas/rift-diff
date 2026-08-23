@@ -180,8 +180,8 @@ for all seventeen scenarios, both runtimes, memory, and Ubuntu x86-64 live in
   `Intl.Segmenter` and use the array API.
 - `timeBudgetMilliseconds` is checked at coarse intervals, so the stop can overshoot slightly. It
   bounds a synchronous call; an `AbortSignal` cannot, because nothing can set it while synchronous
-  work runs. Cooperative asynchronous diffing with real cancellation is specified in RFC 0001 and
-  not implemented yet.
+  work runs. Use `diffAsync` or `diffRangesAsync` when the caller needs cancellation; the signal is
+  checked at slice boundaries.
 - No unified-diff parsing or fuzzy patch application, by design (see above).
 - No three-way merge, and no semantic grouping of nearby edits: the output is minimal, which is
   not the same as human-pretty.
