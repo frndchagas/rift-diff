@@ -24,7 +24,7 @@ does not claim that the current implementation is the final performance point de
 - Support strings, arrays, typed arrays, and custom indexable sequences.
 - Offer explicit UTF-16, code point, grapheme, word, and line semantics.
 - Provide a migration path from `fast-diff`.
-- Remain maintainable using TypeScript, Bun, Node.js, Vitest, oxlint, and oxfmt on macOS and Ubuntu.
+- Remain maintainable using TypeScript, Bun, Node.js, Vitest, oxlint, and bun fmt on macOS and Ubuntu.
 
 ## Non-goals
 

@@ -76,4 +76,4 @@ gauntlet and the build before publishing. A failing test means nothing is publis
 - Comments only where a constraint cannot be expressed in code. Rationale belongs in the commit
   message and the documents; JSDoc on exported symbols is the exception, since it is the API
   documentation users see.
-- Let `oxfmt` and `oxlint` decide formatting and lint questions.
+- Let `bun fmt` and `oxlint` decide formatting and lint questions.
