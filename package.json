@@ -53,11 +53,11 @@
     "build:esm": "bun build ./build/entry.ts --outdir ./dist/esm --target node --format esm --minify --sourcemap=linked --entry-naming='index.js'",
     "build:types": "tsc -p tsconfig.build.json",
     "clean": "rm -rf ./dist",
-    "test": "vitest run",
+    "test": "bun test --parallel",
     "test:package": "node ./scripts/smoke-esm.mjs && node ./scripts/smoke-cjs.cjs",
-    "test:watch": "vitest",
+    "test:watch": "bun test --watch",
     "typecheck": "bun check --no-script",
-    "lint": "oxlint --deny-warnings .",
+    "lint": "bun lint --no-script --max-warnings=0 .",
     "format": "bun fmt .",
     "format:check": "bun fmt --check .",
     "validate": "bun run lint && bun run typecheck && bun run test && bun run format:check",
@@ -67,7 +67,7 @@
     "bench:memory:node": "bun build ./bench/memory-stress.ts --outfile ./.bench/memory-stress.mjs --target node --format esm && node ./.bench/memory-stress.mjs",
     "bench:node": "bun build ./bench/benchmark.ts --outfile ./.bench/benchmark.mjs --target node --format esm && node ./.bench/benchmark.mjs",
     "prepublishOnly": "bun run validate && bun run build",
-    "test:extended": "RIFT_TEST_EXTENDED=1 vitest run",
+    "test:extended": "RIFT_TEST_EXTENDED=1 bun test --parallel",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run"
   },
@@ -80,7 +80,6 @@
     "fast-check": "^4.9.0",
     "fast-diff": "^1.3.0",
     "fast-myers-diff": "^3.2.0",
-    "oxlint": "^1.77.0",
     "typescript": "^7.0.2",
     "vitest": "^4.1.10"
   },
@@ -91,5 +90,5 @@
     "bun": ">=1.3",
     "node": ">=22"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.5.0"
 }
